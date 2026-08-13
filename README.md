@@ -1,70 +1,66 @@
-# Getting Started with Create React App
+# 人工甘味料不使用・無添加プロテインおすすめランキング TOP10
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+「楽天売れ筋プロテインランキングTOP10」「タンパク質1gあたりのコスパ最強プロテインランキング」と
+同じ構成（Create React App / src配下の構成、ハッシュルーティング、ビルド方法）で作った新しいサイトです。
 
-## Available Scripts
+## ファイル構成
 
-In the project directory, you can run:
+```
+protein-additive-free-rank/
+├─ public/
+│   ├─ favicon.ico    … 「P」マークのfavicon（ico形式）
+│   ├─ favicon.png     … 「P」マークのfavicon（png形式・予備）
+│   ├─ sitemap.xml     … SEO用（URLは仮のもの。実際の公開URLに書き換えてください）
+│   └─ robots.txt      … SEO用（全クロール許可＋Sitemap記述）
+└─ src/
+    ├─ data/
+    │   └─ products.js    … 商品データ（無添加ポイント・特徴・香りなど）
+    ├─ components/
+    │   ├─ Header.js
+    │   └─ Footer.js
+    ├─ pages/
+    │   ├─ HomePage.js    … ランキング一覧（無添加バッジ表示）
+    │   └─ ProductPage.js  … 商品詳細（無添加ポイントの内訳も表示）
+    ├─ App.js
+    └─ App.css              … ナチュラルグリーン／アースカラーの配色
+```
 
-### `npm start`
+## 反映手順（既存のCRAプロジェクトに組み込む場合）
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+1. このzipを解凍
+2. `src/data`・`src/components`・`src/pages`・`src/App.js`・`src/App.css` を、プロジェクトの `src/` フォルダにコピー（同名ファイルは上書き）
+3. `public/favicon.ico`・`public/sitemap.xml`・`public/robots.txt` を、プロジェクトの `public/` フォルダにコピー
+   - `sitemap.xml` と `robots.txt` の中の `https://protein-additive-free-rank.vercel.app/` は仮のURLです。実際に公開するURLが決まったら書き換えてください。
+4. `public/index.html` の `<head>` 内に、以下のfavicon読み込みタグを追加してください（既にfaviconタグがある場合は差し替え）
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```html
+<link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+```
 
-### `npm test`
+5. `src/index.js` は変更不要（そのまま）
+6. `npm start` で確認
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 無添加ポイントについて
 
-### `npm run build`
+各商品データ（`src/data/products.js`）には `freeFrom` という配列があり、その商品が
+「人工甘味料不使用」「香料無添加」など何を無添加にしているかを保持しています。
+ランキング一覧・詳細ページのバッジ表示は、この配列をもとに自動生成されます。
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+商品を編集する際は、`freeFrom` の配列を実際の商品ページの表記に合わせて
+書き換えてください。
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## 順位（rank）について
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+このサイトは「タンパク質1gあたりのコスパ」のような数式ランキングではなく、
 
-### `npm run eject`
+- 人工甘味料・添加物の少なさ
+- 楽天市場での人気度・口コミ
+- 続けやすさ・使いやすさ
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+を踏まえた当サイト独自の総合評価としてランキングしています。順位を変えたい場合は、
+各商品データの `rank` の数字を書き換えてください。
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## 注意事項
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- 掲載している価格・無添加ポイントは、各商品の楽天市場ページ・メーカー公式情報をもとにした参考値です。リニューアルや仕様変更により内容が変わる場合があるため、正確な最新情報は `rakutenUrl` 先の商品ページでご確認ください。
+- `sitemap.xml` / `robots.txt` 内のドメインは仮のものです。実際に公開する際は、本番のURLに置き換えてください。
